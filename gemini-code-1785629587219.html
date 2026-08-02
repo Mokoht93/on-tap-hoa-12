@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ôn tập Hóa học 12 - Thầy Sơn</title>
+    <link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
+    <!-- Tích hợp Firebase SDK -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+    
+    <!-- Thư viện canvas-confetti tạo hiệu ứng pháo hoa -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+
+    <!-- MÀN HÌNH 1: ĐĂNG NHẬP (Chỉ hiện khi chưa đăng nhập) -->
+    <div id="login-screen" class="container active">
+        <div class="login-box">
+            <!-- Lời chào theo yêu cầu -->
+            <h2>Chào mừng đến với lớp Hóa học Thầy Sơn 👋</h2>
+            <p>Chuyên đề: Ester - Lipid (Hóa 12)</p>
+            
+            <div class="input-group">
+                <input type="email" id="email" placeholder="Email của em..." required>
+                <input type="password" id="password" placeholder="Mật khẩu (từ 6 ký tự)..." required>
+            </div>
+            
+            <div class="btn-group">
+                <button id="btn-login" class="btn primary">Đăng nhập</button>
+                <button id="btn-register" class="btn secondary">Đăng ký mới</button>
+            </div>
+            <p id="auth-error" class="error-text"></p>
+        </div>
+    </div>
+
+    <!-- MÀN HÌNH 2: KHU VỰC BÀI TẬP (Chỉ hiện khi đã đăng nhập) -->
+    <div id="app-screen" class="container hidden">
+        <header>
+<!-- KHU VỰC HỌC TẬP TRỰC QUAN (KÉO THẢ) -->
+<section class="visual-learning">
+    <h3 class="section-title">🧪 Trạm Lắp Ráp Este</h3>
+    <p class="instruction">Hãy kéo 1 gốc Acid và 1 gốc Alcohol thả vào "Bình phản ứng" để ghép thành Este tương ứng.</p>
+    
+    <div class="drag-drop-area">
+        <div class="source-items">
+            <h4>Gốc Acid (R-COO-)</h4>
+            <div id="acid-list" class="sortable-list acid-bg">
+                <div class="item" data-type="acid" data-val="CH3COO">CH3COO- (Acetate)</div>
+                <div class="item" data-type="acid" data-val="HCOO">HCOO- (Formate)</div>
+            </div>
+        </div>
+        <div class="source-items">
+            <h4>Gốc Alcohol (-R')</h4>
+            <div id="alcohol-list" class="sortable-list alc-bg">
+                <div class="item" data-type="alcohol" data-val="C2H5">-C2H5 (Ethyl)</div>
+                <div class="item" data-type="alcohol" data-val="CH3">-CH3 (Methyl)</div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="target-area">
+        <h4>⚗️ Bình Phản Ứng (Thả vào đây)</h4>
+        <div id="reaction-flask" class="sortable-list flask"></div>
+        <button id="btn-check-ester" class="btn secondary">Kiểm tra Este</button>
+        <button id="btn-clear-flask" class="btn outline">Làm lại</button>
+        <p id="ester-result" class="result-text"></p>
+    </div>
+</section>
+<hr class="divider">
+            <div class="user-info">
+                <span>Học sinh: <b id="user-email"></b></span>
+                <button id="btn-logout" class="btn-small outline">Đăng xuất</button>
+            </div>
+            <div class="timer">
+                Thời gian: <span id="countdown">15:00</span>
+            </div>
+        </header>
+
+        <main class="quiz-container">
+            <h3 class="quiz-title">Bài tập trắc nghiệm: Ester & Lipid</h3>
+            
+            <!-- Khu vực chứa câu hỏi sẽ được JS render vào đây -->
+            <div id="question-box" class="question-box">
+                <!-- Mẫu HTML câu hỏi sinh ra từ JS -->
+            </div>
+
+            <button id="btn-submit" class="btn primary btn-large">Nộp bài & Xem điểm</button>
+            
+            <!-- Khu vực hiển thị kết quả -->
+            <div id="result-box" class="hidden">
+                <h2 id="score-text"></h2>
+                <p>Thầy đã ghi nhận điểm của em vào hệ thống!</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="main.js"></script>
+</body>
+</html>
